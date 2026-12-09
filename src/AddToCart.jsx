@@ -1,7 +1,7 @@
 import { useSelector } from "react-redux";
 const AddToCart = () => {
-    const selector = useSelector((state) =>state.cart.value)
-  
+    const cartSelector = useSelector((state) =>state.cart.items)
+  console.log(cartSelector.length)
     return (
     <>
       {/* Search & Cart */}
@@ -16,7 +16,7 @@ const AddToCart = () => {
           <i className="fa-solid fa-cart-shopping text-2xl text-gray-700 hover:text-green-600"></i>
 
           <span className="absolute -top-2 -right-3 bg-green-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
-            {selector}
+            {cartSelector.length?cartSelector.length:0}
           </span>
         </div>
       </div>

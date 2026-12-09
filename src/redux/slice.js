@@ -1,25 +1,45 @@
+import { createSlice } from "@reduxjs/toolkit";
 
-import { createSlice } from "@reduxjs/toolkit"
+const savedCart = localStorage.getItem("cart");
 
-const initialState ={
-    value:0
-}
+const initialState = {
+  items: (() => {
+    try {
+      return savedCart ? JSON.parse(savedCart) : [];
+    } catch (error) {
+      localStorage.removeItem("cart");
+      return [];
+    }
+  })()
+};
 
 const addToCart = createSlice({
-    name:'cart',
-    initialState,
-    reducers:{
-        addItem:(state) =>{
-            state.value += 1;
-        },
-        removeItem:(state)=>{
-           state.value>0 ? state.value -= 1:null;
-        },
-        clearAllItem:(state)=>{
-            state.value = 0;
-        }
-    }
-})
+  name: "cart",
+  initialState,
 
-export const {addItem,removeItem,clearAllItem} = addToCart.actions;
-export default addToCart.reducer
+  reducers: {
+    addItem: (state, action) => {
+      state.items.push(action.payload);
+
+      localStorage.setItem("cart", JSON.stringify(state.items));
+    },
+
+    removeItem: (state, action) => {
+      state.items = state.items.filter(
+        item => item.id !== action.payload.id
+      );
+
+      localStorage.setItem("cart", JSON.stringify(state.items));
+    },
+
+    clearAllItem: (state) => {
+      state.items = [];
+
+      localStorage.setItem("cart", JSON.stringify([]));
+    }
+  }
+});
+
+export const { addItem, removeItem, clearAllItem } = addToCart.actions;
+
+export default addToCart.reducer;

@@ -1,8 +1,9 @@
 import { useSelector } from "react-redux";
+import { Link } from "react-router-dom";
 const AddToCart = () => {
-    const cartSelector = useSelector((state) =>state.cart.items)
-  console.log(cartSelector.length)
-    return (
+  const cartSelector = useSelector((state) => state.cart.items);
+  console.log(cartSelector.length);
+  return (
     <>
       {/* Search & Cart */}
       <div className="flex items-center gap-6">
@@ -12,13 +13,13 @@ const AddToCart = () => {
         </button>
 
         {/* Cart */}
-        <div className="relative cursor-pointer">
+        <Link to="/cart" className="relative cursor-pointer">
           <i className="fa-solid fa-cart-shopping text-2xl text-gray-700 hover:text-green-600"></i>
 
           <span className="absolute -top-2 -right-3 bg-green-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
-            {cartSelector.length?cartSelector.length:0}
+            {cartSelector.length ? cartSelector.length : 0}
           </span>
-        </div>
+        </Link>
       </div>
     </>
   );
